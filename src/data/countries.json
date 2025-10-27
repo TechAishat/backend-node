@@ -1,0 +1,28 @@
+[
+  {
+    "name": "United States",
+    "capital": "Washington, D.C.",
+    "region": "Americas",
+    "subregion": "North America",
+    "population": 331002651,
+    "flag": "https://flagcdn.com/w320/us.png",
+    "currency_code": "USD",
+    "currency_name": "US Dollar",
+    "currency_symbol": "$",
+    "exchange_rate": 1,
+    "last_refreshed_at": "2025-10-27T04:08:48.816Z"
+  },
+  {
+    "name": "United Kingdom",
+    "capital": "London",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "population": 67215293,
+    "flag": "https://flagcdn.com/w320/gb.png",
+    "currency_code": "USD",
+    "currency_name": "US Dollar",
+    "currency_symbol": "$",
+    "exchange_rate": 1,
+    "last_refreshed_at": "2025-10-27T04:08:48.816Z"
+  }
+]
