@@ -21,7 +21,6 @@ const countryController = require('../controllers/countryController');
  *       500:
  *         description: Failed to refresh countries data
  */
-router.post('/countries/refresh', countryController.refreshCountries);
 
 /**
  * @swagger
@@ -34,27 +33,30 @@ router.post('/countries/refresh', countryController.refreshCountries);
  *         name: region
  *         schema:
  *           type: string
- *         description: Filter by region (e.g., 'Africa', 'Europe')
- *       - in: query
- *         name: currency
- *         schema:
- *           type: string
- *         description: Filter by currency code (e.g., 'USD', 'EUR')
+ *         description: Filter countries by region (e.g., 'africa', 'europe')
  *       - in: query
  *         name: sort
  *         schema:
  *           type: string
- *         description: Sort by field and direction (e.g., 'name_asc', 'population_desc')
+ *           enum: [population_asc, population_desc]
+ *         description: Sort countries by population
  *     responses:
  *       200:
  *         description: List of countries
- *       500:
- *         description: Failed to fetch countries
- */
-router.get('/countries', countryController.getCountries);
-
-/**
- * @swagger
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 status:
+ *                   type: string
+ *                 count:
+ *                   type: integer
+ *                 data:
+ *                   type: array
+ *                   items:
+ *                     $ref: '#/components/schemas/Country'
+ *
  * /api/countries/{name}:
  *   get:
  *     summary: Get a country by name
@@ -69,16 +71,13 @@ router.get('/countries', countryController.getCountries);
  *     responses:
  *       200:
  *         description: Country data
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Country'
  *       404:
  *         description: Country not found
- *       500:
- *         description: Failed to fetch country
- */
-router.get('/countries/:name', countryController.getCountryByName);
-
-/**
- * @swagger
- * /api/countries/{name}:
+ *
  *   delete:
  *     summary: Delete a country by name
  *     tags: [Countries]
@@ -94,44 +93,41 @@ router.get('/countries/:name', countryController.getCountryByName);
  *         description: Country deleted successfully
  *       404:
  *         description: Country not found
- *       500:
- *         description: Failed to delete country
+ *
+ * components:
+ *   schemas:
+ *     Country:
+ *       type: object
+ *       properties:
+ *         name:
+ *           type: string
+ *         capital:
+ *           type: string
+ *         region:
+ *           type: string
+ *         subregion:
+ *           type: string
+ *         population:
+ *           type: integer
+ *         flag:
+ *           type: string
+ *         currency_code:
+ *           type: string
+ *         currency_name:
+ *           type: string
+ *         currency_symbol:
+ *           type: string
+ *         exchange_rate:
+ *           type: number
+ *         last_refreshed_at:
+ *           type: string
+ *           format: date-time
  */
-router.delete('/countries/:name', countryController.deleteCountry);
 
-/**
- * @swagger
- * /api/status:
- *   get:
- *     summary: Get API status and statistics
- *     tags: [Countries]
- *     responses:
- *       200:
- *         description: API status information
- *       500:
- *         description: Failed to get status
- */
-router.get('/status', countryController.getStatus);
-
-/**
- * @swagger
- * /api/countries/image:
- *   get:
- *     summary: Get a summary image of countries data
- *     tags: [Countries]
- *     responses:
- *       200:
- *         description: Summary image
- *         content:
- *           image/png:
- *             schema:
- *               type: string
- *               format: binary
- *       404:
- *         description: Summary image not found
- *       500:
- *         description: Failed to generate summary image
- */
-router.get('/countries/image', countryController.getCountryImage);
+// Define routes
+router.get('/', countryController.getAllCountries);
+router.get('/:name', countryController.getCountryByName);
+router.post('/refresh', countryController.refreshCountries);
+router.delete('/:name', countryController.deleteCountry);
 
 module.exports = router;
